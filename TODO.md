@@ -1,0 +1,3 @@
+- [ ] Update `src/components/Footer.js` to correctly import and render partner logo images (replace `src={}` placeholders).
+- [ ] Update `src/style.css` with non-breaking styles for `.partners` (column layout) and `.partners-img` (row layout), including sizing + hover/glow to match existing footer social icons.
+- [ ] Ensure `.partners` stays right-aligned in the same horizontal row as the FOOD-BITE brand title/paragraph (desktop), without breaking existing responsive behavior.
