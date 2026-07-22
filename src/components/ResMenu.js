@@ -1,12 +1,15 @@
 import {menuData} from "../MenuData";
 import { useParams } from "react-router-dom";
 import { useLocation} from "react-router-dom";
-import { useState } from "react"; 
+import { useState,useContext} from "react"; 
 import MenuCards from "./MenuCards";
+import UserContext from "../utils/userContextLogged";
 import Shimmer from "./Shimmer";
 
 const Rest=()=>
 {
+  const info=useContext(UserContext);
+  console.log(info)
   const location=useLocation();
   const {resID}=useParams();
   const searchFood=location.state?.searchFood||"";
@@ -83,6 +86,7 @@ else if(sortType==="highToLow")  {
       <div className="menu-header">
         <h1>{restaurants.restaurantName}</h1>
         <div className="menu-header-right">
+               <input className="border-amber-300 rounded-2xl p-4 mr-10 bg-black text-amber-200" placeholder="UserName" value={info.user||""} onChange={(event)=>info.setusername(event.target.value)}></input>
           <div className="menu-dropdown">
             {menuFilter===true?
               <div id="drop">
@@ -92,6 +96,7 @@ else if(sortType==="highToLow")  {
               </div>:""}
           </div>
           <div className="filter-veg">
+       
           <button className="menu-filter" onClick={update}>FILTER</button>
           <label className="veg-toggle">
              Veg only
@@ -109,6 +114,7 @@ else if(sortType==="highToLow")  {
         {
           return(
             <MenuCards key={dish.id}
+            id={dish.id}
                image={dish.image}
           name={dish.name}
           description={dish.description}

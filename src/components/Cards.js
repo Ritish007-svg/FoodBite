@@ -15,4 +15,19 @@ const Cards=(props)=>
 
   )
 }
+//Higher order components
+
+export const PromotedLabel=(Cards)=>
+{
+  return(props)=>{
+    return(
+      <>
+      <div>
+        <label className="promo absolute text-amber-300 bg-purple-700 m-5 rounded-2xl p-3 font-bold border-amber-500 border-2">Promoted</label>
+        <Cards {...props}/>
+      </div>
+      </>
+    )
+  }
+}
 export default Cards;

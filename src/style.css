@@ -1,4 +1,10 @@
-
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./**/*.{js,jsx}";
+/* body {
+  background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+} */
 .header {
   display: flex;
     justify-content: space-between;
@@ -61,7 +67,35 @@
     align-items: center;
     gap: 30px;
 }
+.onlinestatus {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
 
+.online {
+  min-width: 60px;
+  padding: 8px;
+  min-height: 20px;
+  border-radius: 10px;
+  background-color: green;
+  display: inline-block;
+  text-align: center;
+  color:white;
+  
+}
+
+.offline {
+   width: 60px;
+  padding: 5px;
+  min-height: 20px;
+  border-radius: 10px;
+  background-color: red;
+  display: inline-block;
+  text-align: center;
+  color:white;
+}
 .nav-items li {
   margin-right: 20px;
     list-style: none;
@@ -183,7 +217,7 @@
 }
 .cards button{
   border-radius: 35px;
-  background-color: #700B97;
+  background-color: var(--color-purple-700);
     font-family: 'Playfair Display', serif;
   padding: 2px;
   width: 150px;
@@ -1539,3 +1573,20 @@ border-radius: 25px;
 }
 
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee 17s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import UseOnline from "../utils/useronline";
 import { restaurants } from "../data";
 import {menuData} from "../MenuData";
 
@@ -7,6 +8,7 @@ import {menuData} from "../MenuData";
 // import worldCupLogo from "../images/worldCupLogo.png";
 
 import Moto from "url:../images/LUGU.png";
+import SharkCat from "url:../images/sharkCat.jpg";
 import Cup from "url:../images/Cup.jpg";
 import firstMessi from "url:../images/firstMessi.jpg";
 import worldCupLogo from "url:../images/worldCupLogo.png";
@@ -16,19 +18,28 @@ import search from "url:../images/search.png";
 import Shimmer from "./Shimmer";
 
 import { Link } from "react-router-dom";
-import Cards from "./Cards";
+import Cards,{PromotedLabel} from "./Cards";
 const Body=()=>
 {
   
   const[searchText,setSearchText]=useState("");
 
   const [searchClick,setsearchClick]=useState("");
-  console.log("Body rendered!!!!");
+  const Promoted=PromotedLabel(Cards);
   // useEffect(()=>
   // {
   //   console.log("UseEffect Called!!");
   // },[searchClick]);
 
+
+  // const onlineStatus=UseOnline();
+  // if(onlineStatus==false)
+  //   return(
+  // <>
+  // <h1>Check your Internet Connection bastard!!!</h1>
+  // <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3amY1ejhvYjZtYWd4amIzcGdxaTczdGNuY3JncHN1bmVrY3d4b20xYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/wvYNSqBAMDVx8CEYkt/giphy.gif" alt="cat"/>
+  // </>
+  // )
   const [resList,setresList]=useState(restaurants);
   const filter=resList.filter((res)=>
   {
@@ -93,6 +104,7 @@ const Body=()=>
 
 
   }
+  
   // SHIMMER
   const [loading,setloading]=useState(false);
   useEffect(()=>
@@ -108,6 +120,8 @@ const Body=()=>
 
   
     const [showFilter,setshowFilter]=useState(false);
+      const onlineStatus=UseOnline();
+  console.log(onlineStatus);
 
     const top=()=>
     {
@@ -129,25 +143,32 @@ const Body=()=>
 // if (result > 0) swap
 // if (result < 0) don't swap
 // if (result === 0) doesn't matter
-const lowToHigh = () => {
-  setresList([...restaurants].sort((a, b) => 
-    parseFloat(a.price.replace("₹", "")) - parseFloat(b.price.replace("₹", ""))
-  ));
-  setshowFilter(false);
-}
+// const lowToHigh = () => {
+//   setresList([...restaurants].sort((a, b) => 
+//     parseFloat(a.price.replace("₹", "")) - parseFloat(b.price.replace("₹", ""))
+//   ));
+//   setshowFilter(false);
+// }
 
-const highToLow = () => {
-  setresList([...restaurants].sort((a, b) => 
-    parseFloat(b.price.replace("₹", "")) - parseFloat(a.price.replace("₹", ""))
-  ));
-  setshowFilter(false);
-}
+// const highToLow = () => {
+//   setresList([...restaurants].sort((a, b) => 
+//     parseFloat(b.price.replace("₹", "")) - parseFloat(a.price.replace("₹", ""))
+//   ));
+//   setshowFilter(false);
+// }
 if(loading==false)
 {
   return(
     <Shimmer/>
   )
 }
+
+  if(onlineStatus===false)
+    return(
+  <>
+  <h1>Check your Internet Connection bastard!!!</h1>
+  </>
+  )
   return(
     <>
     <div className="body">
@@ -166,8 +187,8 @@ if(loading==false)
           {showFilter===true?
           <div id="dropdown">
               <button onClick={top}>⭐ Top Rated</button>
-              <button onClick={lowToHigh}>💰 Low to High</button>
-              <button onClick={highToLow}>💰 High to Low</button>
+              {/* <button onClick={lowToHigh}>💰 Low to High</button>
+              <button onClick={highToLow}>💰 High to Low</button> */}
               <button onClick={bengali}>🍽️ Bengali</button>
               <button onClick={chinese}>🍽️ Chinese</button>
             
@@ -185,7 +206,8 @@ if(loading==false)
       <div id="rest_Cards">
       {filter.length===0? <h2 className="not-found">No restaurant or food found</h2>:
       filter.map((res)=>(
-          <Cards key={res.id} {...res} searchClick={searchClick}/>
+         res.promoted?<Promoted key={res.id} {...res}/>
+         :<Cards key={res.id} {...res}/>
       ))}
       </div>
     </div>
