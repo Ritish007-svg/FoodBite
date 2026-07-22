@@ -46,11 +46,15 @@
 import { useSelector } from "react-redux";
 import { getNumericPrice } from "./getNumericPrice";
 import { useState } from "react";
+import { clearAll} from "./cartSlice";
+import { useDispatch } from "react-redux";
 
 const Checkout = (() => {
   const itemlist = useSelector((store) => store.cart.items);
   const [discountEnabled, setDiscountEnabled] = useState(false);
+  const [checkoutEnabled,setcheckoutEnabled]=useState(false);
 
+  const dispatch=useDispatch();
   const fifadiscount = ((total) => {
     return getNumericPrice(total) * 0.1;
   });
@@ -66,7 +70,7 @@ const Checkout = (() => {
 
   const handleCheckout = () => {
     // hook up your order-placement logic here
-    alert("Proceeding to checkout with amount:", finalAmount);
+   setcheckoutEnabled(true);
   };
 
   return (
@@ -118,6 +122,27 @@ const Checkout = (() => {
       >
         Checkout
       </button>
+     {checkoutEnabled&&(
+              <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-100">
+          <div className="bg-neutral-900 border border-amber-400/40 rounded-2xl p-8 text-center max-w-2xl mx-4">
+            <h2 className="text-3xl font-bold text-amber-300 mb-2">
+              Order Placed!
+            </h2>
+            <p className="text-amber-100/80 mb-6 text-2xl">
+              Your order has been placed successfully. 🎉
+            </p>
+            <button
+              onClick={() => {setcheckoutEnabled(false)
+                dispatch(clearAll());
+              }
+              }
+              className="bg-amber-400 text-black font-bold text-2xl px-6 py-2 rounded-lg hover:bg-amber-300 transition-colors cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 });
