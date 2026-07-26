@@ -2,10 +2,16 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @source "./**/*.{js,jsx}";
-/* body {
-  background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
-} */
+
+ body {
+  background: linear-gradient(180deg, #000000 0%, #1a0f00 50%, #000000 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+
 .header {
+  margin-top: 30px;
   display: flex;
     justify-content: space-between;
     align-items: center;
@@ -13,7 +19,7 @@
   border-radius: 10px;
   height:100px;
     background-color: black;
-  border: 1px solid rgba(212, 175, 55, 0.7);
+  border: 3px solid rgba(212, 175, 55, 0.7);
   box-shadow:
     0 0 0 1px rgba(212, 175, 55, 0.18),
     0 0 28px rgba(212, 175, 55, 0.12),
@@ -226,10 +232,12 @@
 }
 .body
 {
-  background-color: #1a1a1a;
+  background: linear-gradient(180deg, #1e032c 0%, #0d0010 80%);
   padding: 50px;
   border-radius: 20px;
   margin-top: 30px;
+  border:solid 3px #d4af37;
+
 }
 
 #src {
@@ -349,10 +357,10 @@
 }
 
 .worldCup {
-  background-color: #1a1a1a;
-  border: 3px solid gold;
+   background: linear-gradient(180deg, #1e032c 0%, #000000 100%);
+ 
   border-radius: 25px;
-  margin-top: 35px;
+  margin-top: 50px;
   padding: 35px;
   display: flex;
   justify-content: space-around;
@@ -390,6 +398,15 @@
     0 0 28px rgba(212, 175, 55, 0.23);
 
   overflow: hidden;
+  animation: breathe 1s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
 }
 .cup-img {
     width: 600px;
@@ -422,14 +439,7 @@
   gap: 16px;
 }
 
-/* .maradona-gif {
-  width: 600px;
-  height: 400px;
-  object-fit: cover;
-  border-radius: 18px;
-  border: 5px solid gold;
-  box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
-} */
+
 
 .world-logo {
   width: 350px;
@@ -513,7 +523,7 @@ transform: scale(1.08);
   width: 100%;
   padding: 40px 18px 22px;
 border-radius: 25px;
-  margin-top: 35px;
+  margin-top: 50px;
   /* darker full-width base so footer no longer looks transparent */
   background: linear-gradient(
       180deg,

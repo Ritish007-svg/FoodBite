@@ -49,6 +49,7 @@ import { useState } from "react";
 import { clearAll} from "./cartSlice";
 import { useDispatch } from "react-redux";
 
+
 const Checkout = (() => {
   const itemlist = useSelector((store) => store.cart.items);
   const [discountEnabled, setDiscountEnabled] = useState(false);

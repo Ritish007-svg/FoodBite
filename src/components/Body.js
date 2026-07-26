@@ -14,7 +14,9 @@ import firstMessi from "url:../images/firstMessi.jpg";
 import worldCupLogo from "url:../images/worldCupLogo.png";
 import FIFA from "url:../images/FIFA.png";
 import search from "url:../images/search.png";
-
+import Spain2026 from "url:../images/spain-2026.jpg";
+import Spain2010 from "url:../images/2010Spain.jpg";
+import { motion } from "framer-motion";
 import Shimmer from "./Shimmer";
 
 import { Link } from "react-router-dom";
@@ -172,7 +174,19 @@ if(loading==false)
   return(
     <>
     <div className="body">
-      <div id="src">
+      <motion.div id="src"
+       initial={{
+    opacity: 0,
+    y: -100,
+  }}
+  animate={{
+    opacity: 1,
+    y: 0,
+  }}
+  transition={{
+    duration: 1.2,
+    delay: 1.2,
+  }}>
         <div className="search-box">
         <input type="text" placeholder="Search for food....." value={searchText} onChange={update}></input>
          <button className="voice-btn" onClick={startVoiceSearch}>
@@ -201,7 +215,7 @@ if(loading==false)
            }}
            >FILTER</button>
         </div>
-      </div>
+      </motion.div>
 
       <div id="rest_Cards">
       {filter.length===0? <h2 className="not-found">No restaurant or food found</h2>:
@@ -212,7 +226,20 @@ if(loading==false)
       </div>
     </div>
 <div className="worldCup">
-  <div className="messi-stack">
+  <motion.div className="messi-stack"
+   initial={{
+    x: -350,
+    opacity: 0,
+  }}
+  whileInView={{
+    x: 0,
+    opacity: 1,
+  }}
+  transition={{
+    duration: 2,
+       ease: "anticipate"
+  }}
+  >
   <img
     className="maradona-gif"
     src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmRnMzNrZ2lxaGdzaHoyN2xuajM1OGhkcXVnMDBoNTU4cjJvMmRwcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lok1uvFDHMwpMOtzYD/giphy.gif"
@@ -220,7 +247,7 @@ if(loading==false)
   />
 
   <img className="messi-gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExY2d0aHRobmRvN2p5Y3BsaXJwdzV6dngyZ3d0Y3d1MmU2d2FuZmV2eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/WzR8zb0PN6bUmfz4DW/giphy.gif" alt="Messi" />
-</div>
+</motion.div>
 
 
   <div className="worldCup-offer">
@@ -238,7 +265,28 @@ if(loading==false)
   </div>
   </div>
 
-  <img className="cup-img" src={Cup} alt="World Cup" />
+ <motion.div className="messi-stack"
+    initial={{
+    x: 350,
+    opacity: 0,
+  }}
+  whileInView={{
+    x: 0,
+    opacity: 1,
+  }}
+  transition={{
+    duration: 2,
+       ease: "anticipate"
+  }}
+  >
+  <img
+    className="maradona-gif"
+    src={Spain2010}
+    alt="Match animation"
+  />
+
+  <img className="messi-gif"  src={Spain2026} alt="Messi" />
+</motion.div>
 </div>
     </>
   )

@@ -11,16 +11,39 @@ import fifaLogo from "url:../images/fifa.png";
 import adidasLogo from "url:../images/adidas.jpg";
 import nikeLogo from "url:../images/Nike.jpg";
 import rolexLogo from "url:../images/Rolex Logo.png";
+import { motion } from "framer-motion";
 
 const Footer = () => {
   return (
-    <footer className="foodbite-footer" aria-label="FOOD-BITE Footer">
-      <div className="foodbite-footer__glass">
+    <footer className="foodbite-footer" aria-label="FOOD-BITE Footer"
+>
+      <motion.div className="foodbite-footer__glass"
+          initial={{
+    opacity: 0,
+    y: 500,
+  }}
+  whileInView={{
+    opacity: 1,
+    y: 0,
+  }}
+  viewport={{
+    once: false,
+    amount: 0.3,
+  }}
+  transition={{
+    duration: 1,
+  }}>
         <div className="foodbite-footer__top">
           <div className="foodbite-footer__brand">
             <div className="foodbite-footer__brand-logoWrap">
-              <img
-                className="foodbite-footer__brand-logo"
+              <motion.img className="foodbite-footer__brand-logo"
+                     whileHover={{
+    rotate: 360,
+    scale: 1.3,
+  }}
+  transition={{
+    duration: 0.8,
+  }}
                 src={lugaLogo}
                 alt="FOOD-BITE logo"
               />
@@ -204,7 +227,7 @@ const Footer = () => {
             © {new Date().getFullYear()} FOOD-BITE. All rights reserved.
           </p>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 };

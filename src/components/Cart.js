@@ -18,7 +18,7 @@ const Cart=(()=>
   return(
     <>
 
-       <div className="min-h-50 bg-linear-to-b from-black via-[#2b1400] to-black text-white px-6 py-8 rounded-2xl mt-8">
+       <div className="min-h-50 bg-linear-to-b from-black via-[#2b1400] to-black text-white px-6 py-8 rounded-2xl mt-8  border-amber-300 border-3">
 
         <div className="max-w-3xl mx-auto flex flex-col items-center mb-6">
           <h1 className="text-4xl font-bold text-yellow-400">Your orders:-</h1>
@@ -43,7 +43,7 @@ const Cart=(()=>
           >
 
             <img
-              className="rounded-full w-32 h-32 object-cover border border-yellow-400/50 flex-shrink-0"
+              className="rounded-full w-32 h-32 object-cover border border-yellow-400/50 flex-m ,9shrink-0"
               src={item.image}
               alt={item.name}
             />
